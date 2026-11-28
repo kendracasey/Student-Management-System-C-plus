@@ -1,243 +1,255 @@
-#include <iostream> 
-#include <fstream> 
-#include <vector> 
-#include <string> 
- 
-using namespace std;  // Import the standard namespace to simplify code. 
- 
-// Define a Student class to represent individual student. 
-class Student { 
-private: 
-    // Private member variables to store student information. 
-    string sid; 
-    string fullName; 
-    int stdage; 
-    string regcourse; 
-    double cgpa; 
-    string phoneNumber; 
- 
-public: 
-    // Constructor to initialize contact information. 
-    Student(const string& id, const string& name, const int& age, 
-        const string& course, const double& gpa, const string& phone) 
-        : sid(id), fullName (name), stdage(age), regcourse(course), 
-        cgpa(gpa), phoneNumber(phone) { 
-    } 
-     
-// Task 1: 
-    // Public member functions (getters) to access student information. 
-    string getID() const {
-        return sid;
-    }
-    string getFullName() const {
-        return fullName;
-    }
-    int getAge() const {
-        return stdage;
-    }
-    string getCourse() const {
-        return regcourse;
-    }
-    double getGPA() const {
-        return cgpa;
-    }
-    string getPhoneNumber() const {
-        return phoneNumber;
-    }
- 
-//setters for editing
-    void setFullName (const string& name) {fullName = name; }
-    void setAge (int age) {stdage = age;}
-    void setCourse (const string& course) {regcourse = course;}
-    void setGPA (double gpa) {cgpa = gpa;}
-    void setPhoneNumber (const string& phone) {phoneNumber = phone;} 
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <limits>
 
-         // Display contact information. 
+using namespace std;
+
+// ---------- Input helpers (fix: invalid input no longer breaks cin) ----------
+int readInt(const string& prompt, int minVal, int maxVal) {
+    int value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value && value >= minVal && value <= maxVal) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return value;
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a number between " << minVal << " and " << maxVal << "." << endl;
+    }
+}
+
+double readDouble(const string& prompt, double minVal, double maxVal) {
+    double value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value && value >= minVal && value <= maxVal) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return value;
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a number between " << minVal << " and " << maxVal << "." << endl;
+    }
+}
+
+string readLine(const string& prompt) {
+    string s;
+    while (true) {
+        cout << prompt;
+        getline(cin, s);
+        if (!s.empty()) return s;
+        cout << "This field cannot be empty." << endl;
+    }
+}
+
+// Returns the text after "Label: " or an empty string if there is no colon.
+string valueAfterColon(const string& line) {
+    size_t pos = line.find(':');
+    if (pos == string::npos) return "";
+    size_t start = line.find_first_not_of(' ', pos + 1);
+    return (start == string::npos) ? "" : line.substr(start);
+}
+
+// ---------- Student ----------
+class Student {
+private:
+    string sid;
+    string fullName;
+    int stdage;
+    string regcourse;
+    double cgpa;
+    string phoneNumber;
+
+public:
+    Student(const string& id, const string& name, int age,
+            const string& course, double gpa, const string& phone)
+        : sid(id), fullName(name), stdage(age), regcourse(course),
+          cgpa(gpa), phoneNumber(phone) {}
+
+    // Getters
+    string getID() const { return sid; }
+    string getFullName() const { return fullName; }
+    int getAge() const { return stdage; }
+    string getCourse() const { return regcourse; }
+    double getGPA() const { return cgpa; }
+    string getPhoneNumber() const { return phoneNumber; }
+
+    // Setters
+    void setFullName(const string& name) { fullName = name; }
+    void setAge(int age) { stdage = age; }
+    void setCourse(const string& course) { regcourse = course; }
+    void setGPA(double gpa) { cgpa = gpa; }
+    void setPhoneNumber(const string& phone) { phoneNumber = phone; }
+
     void displayStudentinfo() const {
         cout << "Student ID     : " << sid << endl;
         cout << "Full Name      : " << fullName << endl;
-        cout << "Age            : " << stdage  << endl;
+        cout << "Age            : " << stdage << endl;
         cout << "Course         : " << regcourse << endl;
         cout << "GPA            : " << cgpa << endl;
         cout << "Phone Number   : " << phoneNumber << endl;
         cout << endl;
     }
-}; 
- 
-// Define a StudentDataBase class to manage a list of students. 
-class StudentDataBase { 
-private: 
-    // Private member variable to store a vector of Student objects. 
-    vector<Student> students; 
-public: 
-    // Public member function to add a student to the SMS. 
-    void addStudent(const Student& student) { 
-        students.push_back(student); 
-    } 
+};
 
- // Task 2: 
-     // Public member function to view all students in the SMS. 
-    void viewStudents() { 
+// ---------- StudentDataBase ----------
+class StudentDataBase {
+private:
+    vector<Student> students;
+
+    // Fix: helper to prevent duplicate IDs
+    bool idExists(const string& id) const {
+        for (const Student& s : students)
+            if (s.getID() == id) return true;
+        return false;
+    }
+
+public:
+    bool addStudent(const Student& student) {
+        if (idExists(student.getID())) {
+            cout << "\n======A student with this ID already exists.======" << endl;
+            return false;
+        }
+        students.push_back(student);
+        cout << "\n======Student added successfully!!======" << endl;
+        return true;
+    }
+
+    bool hasID(const string& id) const { return idExists(id); }
+
+    void viewStudents() const {
         if (students.empty()) {
             cout << "No Students in database." << endl;
             return;
         }
-        for (const Student& student : students) { 
+        for (const Student& student : students)
             student.displayStudentinfo();
-        }
     }
 
- //task 3.1
-    // Public member function to edit a student (currently, it does nothing). 
-    void editStudent(const string& id) { 
-        for (Student& student : students) { 
-            if (student.getID() == id) { 
-                string name, course, phone;
-                int age;
-                double gpa;
+    void editStudent(const string& id) {
+        for (Student& student : students) {
+            if (student.getID() == id) {
+                string name = readLine("Enter new Full Name    : ");
+                int age = readInt("Enter new Age          : ", 1, 120);
+                string course = readLine("Enter new Course       : ");
+                double gpa = readDouble("Enter new GPA (0-4)   : ", 0.0, 4.0);
+                string phone = readLine("Enter new Phone Number : ");
 
-                cout << "Enter new Full Name    : ";
-                getline(cin, name);
-
-                cout << "Enter new Age          : ";
-                cin >> age;
-                cin.ignore();
-
-                cout << "Enter new Course       : ";
-                getline (cin, course);
-
-                cout << "Enter new GPA          : ";
-                cin >> gpa;
-                cin.ignore();
-
-                cout << "Enter new Phone Number : ";
-                getline (cin, phone);
-            
                 student.setFullName(name);
                 student.setAge(age);
                 student.setCourse(course);
                 student.setGPA(gpa);
                 student.setPhoneNumber(phone);
-            
-                cout << R"(
-======Student details updated successfully!!======)" << endl;
+
+                cout << "\n======Student details updated successfully!!======" << endl;
                 return;
             }
         }
-        cout << R"(
-======Student not found======)" << endl;
-}
+        cout << "\n======Student not found======" << endl;
+    }
 
-// Task 3: 
-    // Public member function to delete a student from the SMS. 
     void deleteStudent(const string& id) {
-        for (int i = 0; i < students.size(); i++) {
+        for (size_t i = 0; i < students.size(); i++) {   // fix: size_t, no signed/unsigned warning
             if (students[i].getID() == id) {
                 students.erase(students.begin() + i);
-                cout << R"(
-======Student deleted successfully!!======)" << endl;
+                cout << "\n======Student deleted successfully!!======" << endl;
                 return;
             }
-        } 
-        cout << R"(
-======Student not found.======)" << endl;
-    } 
-    //export file
-    void saveStudentsToFile(const string& filename) { 
-        ofstream file(filename); 
-        if (file.is_open()) { 
-            for (const Student& student : students) { 
-                // Write Student information to the file. 
-                file << "ID: " << student.getID() << endl; 
-                file << "Name: " << student.getFullName() << endl; 
-                file << "Age: " << student.getAge() << endl; 
-                file << "Course: " << student.getCourse() << endl; 
-                file << "GPA: " << student.getGPA() << endl; 
-                file << "Contact: " << student.getPhoneNumber() << endl; 
-                file << "---------------------------" << endl; 
-            } 
-            cout << "Students saved to " << filename << " successfully." << endl; 
-            file.close(); 
-        } 
-        else { 
-            cerr << "Error: Unable to open file " << filename << " for writing." << endl; 
-        } 
+        }
+        cout << "\n======Student not found.======" << endl;
     }
- 
- //importing student csv
-        void importfile (const string& filename) {
-            ifstream file (filename);
-            if (!file.is_open()) {
-                cerr << "Error opening file!" << endl;
-                return ;
-            }
-            string line, id, name, course, phone; // declares a string variable to hold each line of the file
-            int age;
-            double gpa;
-            
-                while (getline (file, line )) { // reads from the file line by line untill the end of the file is reached
-                    cout << line << endl; //outputs the current line to the standard output stream
-                    id = line.substr (line.find(":")+2); //no wordings given just the input the user gave after :
-                    
-                    getline (file, line);
-                    name = line.substr (line.find(":")+2);
 
-                    getline (file, line);
-                    age = stoi(line.substr (line.find(":")+2)); //stoi to get age as strings
-
-                    getline (file, line);
-                    course = line.substr (line.find(":")+2);
-
-                    getline (file, line);
-                    gpa = stod(line.substr (line.find(":")+2));
-
-                    getline (file, line);
-                    phone = line.substr(line.find(":")+2);
-
-                    getline(file,line);
-                    Student s(id, name, age, course, gpa, phone);
-                    students.push_back(s);
-                }
-            file.close ();
-            cout << "Students imported successfully!" << endl;
+    void saveStudentsToFile(const string& filename) const {
+        ofstream file(filename);
+        if (!file.is_open()) {
+            cerr << "Error: Unable to open file " << filename << " for writing." << endl;
+            return;
         }
-//search student by ID
-        void searchStudent (const string& keyword) const {
-            bool found = false;
-            for (const Student& student : students) {
-                if (student.getID().find (keyword) != string :: npos) {
-                    student.displayStudentinfo();
-                    found = true;
-                }
-            }
-            if (!found){
-                cout << "No matching ID found" << endl;
+        for (const Student& student : students) {
+            file << "ID: " << student.getID() << endl;
+            file << "Name: " << student.getFullName() << endl;
+            file << "Age: " << student.getAge() << endl;
+            file << "Course: " << student.getCourse() << endl;
+            file << "GPA: " << student.getGPA() << endl;
+            file << "Contact: " << student.getPhoneNumber() << endl;
+            file << "---------------------------" << endl;
+        }
+        cout << "Students saved to " << filename << " successfully." << endl;
+    }
+
+    // Fix: robust import. Skips blank/separator lines, validates each record,
+    // handles bad numbers and skips duplicate IDs instead of crashing.
+    void importfile(const string& filename) {
+        ifstream file(filename);
+        if (!file.is_open()) {
+            cerr << "Error opening file!" << endl;
+            return;
+        }
+
+        string line;
+        int imported = 0, skipped = 0;
+
+        while (getline(file, line)) {
+            if (line.empty() || line[0] == '-') continue;   // blank or separator line
+
+            string id = valueAfterColon(line);
+            string name, course, phone, ageStr, gpaStr;
+
+            if (getline(file, line)) name = valueAfterColon(line);
+            if (getline(file, line)) ageStr = valueAfterColon(line);
+            if (getline(file, line)) course = valueAfterColon(line);
+            if (getline(file, line)) gpaStr = valueAfterColon(line);
+            if (getline(file, line)) phone = valueAfterColon(line);
+
+            try {
+                if (id.empty() || name.empty()) throw invalid_argument("missing field");
+                int age = stoi(ageStr);
+                double gpa = stod(gpaStr);
+                if (idExists(id)) { skipped++; continue; }
+                students.push_back(Student(id, name, age, course, gpa, phone));
+                imported++;
+            } catch (const exception&) {
+                skipped++;   // malformed record
             }
         }
-    };
-// access using passwords (inheritance)
-class user {
+        cout << "Import finished: " << imported << " imported, " << skipped << " skipped." << endl;
+    }
+
+    void searchStudent(const string& keyword) const {
+        bool found = false;
+        for (const Student& student : students) {
+            if (student.getID().find(keyword) != string::npos) {
+                student.displayStudentinfo();
+                found = true;
+            }
+        }
+        if (!found) cout << "No matching ID found" << endl;
+    }
+};
+
+// ---------- Access control (inheritance) ----------
+class User {
 protected:
     string name;
     string pass;
 };
 
-class admin : public user, public StudentDataBase {
-
-    
+class Admin : public User, public StudentDataBase {
 public:
-    admin() {
+    Admin() {
         name = "admin";
         pass = "123";
     }
-    bool login(){
-        string na, pa;
 
+    bool login() {
+        string na, pa;
         cout << "Enter username: ";
         getline(cin, na);
-
         cout << "Enter password: ";
-        getline (cin, pa);
+        getline(cin, pa);
 
         if (name == na && pass == pa) {
             cout << "Welcome!!" << endl;
@@ -247,129 +259,86 @@ public:
         return false;
     }
 };
-    // Implement a menu-driven interface for interacting with the phonebook. 
-int main() { 
-     admin adminDB;
 
-    cout << "+++HELLO!! WELCOME TO THE SYSTEM+++" <<endl;
-    adminDB.login();
+int main() {
+    Admin adminDB;
 
-    // Implement a menu-driven interface for interacting with the phonebook. 
-    while (true) { 
-        // Display the menu options. 
+    cout << "+++HELLO!! WELCOME TO THE SYSTEM+++" << endl;
+
+    // Fix: login result was ignored before, so anyone could continue after a failed login.
+    int attempts = 0;
+    while (!adminDB.login()) {
+        if (++attempts >= 3) {
+            cout << "Too many failed attempts. Exiting." << endl;
+            return 1;
+        }
+    }
+
+    while (true) {
         cout << endl << R"(
 ===============================================
-        SMS Menu: 
+        SMS Menu:
             1. Add Student
-            2. View Student 
+            2. View Student
             3. Edit Student
-            4. Delete Student 
+            4. Delete Student
             5. Save Student to File
             6. Search Student
             7. Import file
             8. Quit
 ===============================================)" << endl;
 
-        int choice; 
-        cout << "Enter your choice: "; 
-        cin >> choice; 
-        cin.ignore();
- 
-        
-// Task 4: 
-            // Add a new student to the SMS. 
-        switch (choice) { 
-         case 1: {
-            string id, name, course, phone;
-            int age;
-            double gpa;
-         //ignores the leftover line
-            cout << "Enter student ID           : " ;
-            getline (cin,id);
+        int choice = readInt("Enter your choice: ", 1, 8);   // fix: invalid input no longer loops forever
 
-            cout << "Enter Full name            : " ;
-            getline (cin, name);
+        switch (choice) {
+        case 1: {
+            string id = readLine("Enter student ID           : ");
+            if (adminDB.hasID(id)) {
+                cout << "\n======A student with this ID already exists.======" << endl;
+                break;
+            }
+            string name = readLine("Enter Full name            : ");
+            int age = readInt("Enter Age                  : ", 1, 120);
+            string course = readLine("Enter Registered Course    : ");
+            double gpa = readDouble("Enter GPA (0-4)           : ", 0.0, 4.0);
+            string phone = readLine("Enter Phone Number         : ");
 
-            cout << "Enter Age                  : ";
-            cin >> age;
-            cin.ignore();
-
-            cout << "Enter Registered Course    : ";
-            getline (cin, course);
-
-            cout << "Enter GPA                  : ";
-            cin >> gpa;
-            cin.ignore();
-
-            cout << "Enter Phone Number         : ";
-            getline (cin, phone);
-
-            Student newStudent (id, name, age, course, gpa, phone);
-            adminDB.addStudent(newStudent);
+            adminDB.addStudent(Student(id, name, age, course, gpa, phone));
             break;
         }
-    
-
-// Task 5: 
-            // View all students in the SMS. 
-        case 2: 
-            cout <<"====All Students====" <<endl;
+        case 2:
+            cout << "====All Students====" << endl;
             adminDB.viewStudents();
             break;
-        
-  
-        case 3: { 
-            // Edit a student (currently, it does nothing). 
-            string idToEdit; 
-            cout << "Enter the student ID of the student to edit: ";
-            getline(cin, idToEdit); 
-            adminDB.editStudent (idToEdit); 
-            break; 
-        } 
-        case 4: { 
-            // Delete a student from the SMS. 
-            string idToDelete; 
-            cout << "Enter the student ID of the student to delete: "; 
-            getline(cin, idToDelete); 
-            adminDB.deleteStudent(idToDelete); 
-            break; 
-        } 
-        case 5: { 
-            // Save student details to a file. 
-            string filename; 
-            cout << "Enter the filename to save student details: ";
-            getline(cin, filename); 
-            adminDB.saveStudentsToFile (filename); 
-            break; 
-        } 
-        case 6: {
-            //Search student by ID number (Innovating code)
-            string keyword;
-            cout << "Enter ID to search: ";
-            cin >> keyword;
-            adminDB.searchStudent(keyword) ;
+
+        case 3: {
+            string idToEdit = readLine("Enter the student ID of the student to edit: ");
+            adminDB.editStudent(idToEdit);
             break;
         }
-
+        case 4: {
+            string idToDelete = readLine("Enter the student ID of the student to delete: ");
+            adminDB.deleteStudent(idToDelete);
+            break;
+        }
+        case 5: {
+            string filename = readLine("Enter the filename to save student details: ");
+            adminDB.saveStudentsToFile(filename);
+            break;
+        }
+        case 6: {
+            string keyword = readLine("Enter ID to search: ");   // fix: getline, no leftover newline
+            adminDB.searchStudent(keyword);
+            break;
+        }
         case 7: {
-            string filename;
-            cout << "Enter CSV filename: ";
-            getline(cin,filename);
+            string filename = readLine("Enter filename to import: ");
             adminDB.importfile(filename);
             break;
-        }        
-        
-        case 8:  
-            // Exit the Student management system. 
-            cout << R"(
-======Exiting Student Management System.======)" << endl; 
-            return 0; 
-        
-        default: 
-            cout << R"(
-======Invalid choice. Please try again.======)" << endl;
-
+        }
+        case 8:
+            cout << "\n======Exiting Student Management System.======" << endl;
+            return 0;
         }
     }
-    return 0;
 }

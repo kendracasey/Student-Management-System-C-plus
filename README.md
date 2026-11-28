@@ -95,7 +95,8 @@ Run the Application
 - On Linux or macOS:
 **./student_management**
 
-# NOTE: 
+NOTE: 
+
 Find the below credentials for entering the system if you have the access to run the application
 
 username : admin

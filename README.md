@@ -57,6 +57,7 @@ It contains private attributes:
 ## 2. StudentDatabase Class
 
 The StudentDataBase class manages the collection of student records. It uses a vector<Student> to store student objects dynamically.
+
 Main responsibilities:
 - addStudent() – Adds a student object to the database.
 - viewStudents() – Displays all stored student records.
@@ -69,6 +70,7 @@ Main responsibilities:
 ## 3. User Class
 
 The User class contains protected attributes for:
+
 Username
 Password
 
@@ -83,7 +85,9 @@ A C++ compiler such as GCC or MinGW.
 Visual Studio Code, Visual Studio, or another C++ development environment.
 ## Compile the Application
 If the source file is named main.cpp, compile it using:
+
 g++ main.cpp -o student_management
+
 Run the Application
 - On Windows:
 **student_management.exe**
@@ -92,6 +96,7 @@ Run the Application
 
 # NOTE: 
 Find the below credentials for entering the system if you have the access to run the application
+
 username : admin
 password : 123
 

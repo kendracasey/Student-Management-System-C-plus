@@ -1,0 +1,413 @@
++++HELLO!! WELCOME TO THE SYSTEM+++
+Enter username: hi
+Enter password: imkendra
+Error login!!
+Enter username: 12
+Enter password: kendra
+Error login!!
+Enter username: admin
+Enter password: 123
+Welcome!!
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 1
+Enter student ID           : CB123
+Enter Full name            : Kendra Casey
+Enter Age                  : 18
+Enter Registered Course    : AI Degree
+Enter GPA (0-4)           : 5
+Invalid input. Enter a number between 0 and 4.
+Enter GPA (0-4)           : 4
+Enter Phone Number         : 070000000
+
+======Student added successfully!!======
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 2
+====All Students====
+Student ID     : CB123
+Full Name      : Kendra Casey
+Age            : 18
+Course         : AI Degree
+GPA            : 4
+Phone Number   : 070000000
+
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 3
+Enter the student ID of the student to edit: CB123
+Enter new Full Name    : Kendra C    
+Enter new Age          : 18
+Enter new Course       : Health and Society
+Enter new GPA (0-4)   : 3
+Enter new Phone Number : 07000000
+
+======Student details updated successfully!!======
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 5
+Enter the filename to save student details: student.txt
+Students saved to student.txt successfully.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 6
+Enter ID to search: CB123
+Student ID     : CB123
+Full Name      : Kendra C
+Age            : 18
+Course         : Health and Society
+GPA            : 3
+Phone Number   : 07000000
+
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7
+Enter filename to import: student
+Error opening file!
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7     
+Enter filename to import: student.txt
+Import finished: 0 imported, 1 skipped.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 2
+====All Students====
+Student ID     : CB123
+Full Name      : Kendra C
+Age            : 18
+Course         : Health and Society
+GPA            : 3
+Phone Number   : 07000000
+
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 1
+Enter student ID           : CB456
+Enter Full name            : Kendra Casey
+Enter Age                  : 19
+Enter Registered Course    : AI Degree
+Enter GPA (0-4)           : 4
+Enter Phone Number         : 072222222
+
+======Student added successfully!!======
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7
+Enter filename to import: student.txt
+Import finished: 0 imported, 1 skipped.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 5
+Enter the filename to save student details: st2
+Students saved to st2 successfully.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7
+Enter filename to import: st2.txt
+Error opening file!
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: st2    
+Invalid input. Enter a number between 1 and 8.
+Enter your choice: 7
+Enter filename to import: st2
+Import finished: 0 imported, 2 skipped.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7
+Enter filename to import: name
+Error opening file!
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: name.txt
+Invalid input. Enter a number between 1 and 8.
+Enter your choice: 7
+Enter filename to import: name.txt
+Import finished: 0 imported, 1 skipped.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 2
+====All Students====
+Student ID     : CB123
+Full Name      : Kendra C
+Age            : 18
+Course         : Health and Society
+GPA            : 3
+Phone Number   : 07000000
+
+Student ID     : CB456
+Full Name      : Kendra Casey
+Age            : 19
+Course         : AI Degree
+GPA            : 4
+Phone Number   : 072222222
+
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 4
+Enter the student ID of the student to delete: CB456
+
+======Student deleted successfully!!======
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 2
+====All Students====
+Student ID     : CB123
+Full Name      : Kendra C
+Age            : 18
+Course         : Health and Society
+GPA            : 3
+Phone Number   : 07000000
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 7
+Enter filename to import: name.txt
+Import finished: 1 imported, 0 skipped.
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 2
+====All Students====
+Student ID     : CB456
+Full Name      : Kendra Casey
+Age            : 19
+Course         : AI Degree
+GPA            : 4
+Phone Number   : 072222222
+
+
+
+===============================================
+        SMS Menu:
+            1. Add Student
+            2. View Student
+            3. Edit Student
+            4. Delete Student
+            5. Save Student to File
+            6. Search Student
+            7. Import file
+            8. Quit
+===============================================
+Enter your choice: 8
+
+======Exiting Student Management System.======

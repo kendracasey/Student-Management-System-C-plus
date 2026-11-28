@@ -72,6 +72,7 @@ Main responsibilities:
 The User class contains protected attributes for:
 
 Username
+
 Password
 
 ## 4. Admin Class - Inheritance
@@ -98,6 +99,7 @@ Run the Application
 Find the below credentials for entering the system if you have the access to run the application
 
 username : admin
+
 password : 123
 
 ## Author: Kendra Casey

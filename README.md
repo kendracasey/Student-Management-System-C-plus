@@ -89,3 +89,5 @@ Run the Application
 **student_management.exe**
 - On Linux or macOS:
 **./student_management**
+
+## Author: Kendra Casey
